@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     COOKIE_SAMESITE: str = "lax"
 
     TOTP_MASTER_KEY: str = "dev-permission-track-totp-master-key-change-in-production"
-    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:3000"
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:3000,https://permission-track-navy.vercel.app"
     FRONTEND_URL: str = "http://localhost:5173"
 
     UPLOAD_DIR: str = str(BASE_DIR / "uploads")
@@ -69,7 +69,11 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        prod_frontend = "https://permission-track-navy.vercel.app"
+        if prod_frontend not in origins:
+            origins.append(prod_frontend)
+        return origins
 
     @property
     def allowed_domain_list(self) -> list[str]:
