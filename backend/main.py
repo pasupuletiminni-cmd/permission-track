@@ -29,6 +29,10 @@ async def lifespan(app: FastAPI):
     db = get_db()
     ensure_indexes(db)
     ensure_default_workflows(db)
+    if db.users.count_documents({}) == 0:
+        from seed import seed_demo_data
+        logger.info("Empty database detected — seeding initial demo accounts and sample requests.")
+        seed_demo_data(reset=False)
     logger.info("Permission Track backend initialized (env=%s)", settings.ENVIRONMENT)
     yield
 
